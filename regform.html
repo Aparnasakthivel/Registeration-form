@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+<link rel="stylesheet" href="styles.css">
+<div class="form-container">
+    <form id="regForm" novalidate>
+        <h3>Registration: </h3>
+
+        <div class="form-flex">
+            <!-- Left Side -->
+            <div class="left">
+                <label>Full Name:</label><br>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+                <div class="error" id="nameError"></div><br>
+
+                <label>Email:</label><br>
+                <input type="email" id="email" placeholder="Enter your email">
+                <div class="error" id="emailError"></div><br>
+
+                <label>Password:</label><br>
+                <input type="password" id="password" placeholder="Enter your password">
+                <div class="error" id="passError"></div><br>
+
+                <label>Gender:</label><br>
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+                <div class="error" id="genderError"></div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="right">
+                <label>Username:</label><br>
+                <input type="text" id="username" placeholder="Enter your username">
+                <div class="error" id="userError"></div><br>
+
+                <label>Phone Number:</label><br>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+                <div class="error" id="phoneError"></div><br>
+
+                <label>Confirm Password:</label><br>
+                <input type="password" id="confirmpass" placeholder="Re-enter your password">
+                <div class="error" id="cpassError"></div><br>
+            </div>
+        </div>
+        <div class="clear">
+            <input type="checkbox" id="terms"> I agree to the Terms and Conditions <br><br>
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="register-btn">Register</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    // Validation Script
+    document.getElementById("regForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let valid = true;
+
+        let name = document.getElementById("fullName");
+        let email = document.getElementById("email");
+        let username = document.getElementById("username");
+        let phone = document.getElementById("phone");
+        let password = document.getElementById("password");
+        let cpass = document.getElementById("confirmpass");
+        let gender = document.querySelector('input[name="gender"]:checked');
+
+        // Clear old errors
+        document.querySelectorAll(".error").forEach(el => el.innerHTML = "");
+
+        // Name validation
+        if (name.value.trim() === "") {
+            document.getElementById("nameError").innerHTML = "Full Name is required.";
+            valid = false;
+        }
+
+        // Email validation
+        if (email.value.trim() === "") {
+            document.getElementById("emailError").innerHTML = "Email is required.";
+            valid = false;
+        }
+
+        // Username validation
+        if (username.value.trim() === "") {
+            document.getElementById("userError").innerHTML = "Username is required.";
+            valid = false;
+        }
+
+        // Phone validation
+        if (phone.value.trim().length < 10) {
+            document.getElementById("phoneError").innerHTML = "Enter a valid 10-digit phone number.";
+            valid = false;
+        }
+
+        // Password validation
+        if (password.value.trim().length < 6) {
+            document.getElementById("passError").innerHTML = "Password must be at least 6 characters.";
+            valid = false;
+        }
+
+        // Confirm password validation
+        if (cpass.value !== password.value) {
+            document.getElementById("cpassError").innerHTML = "Passwords do not match.";
+            valid = false;
+        }
+
+        // Gender validation
+        if (!gender) {
+            document.getElementById("genderError").innerHTML = "Please select a gender.";
+            valid = false;
+        }
+
+        if (valid) {
+            alert("Registration Successful!");
+        }
+    });
+</script>
+
+</body>
+</html>
